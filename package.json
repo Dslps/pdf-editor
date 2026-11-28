@@ -1,0 +1,31 @@
+{
+  "name": "pdf-editor",
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "node scripts/copy-ocr.mjs",
+    "predev": "node scripts/copy-ocr.mjs",
+    "prebuild": "node scripts/copy-ocr.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node serve.js",
+    "test": "node tests/open-all.mjs && node tests/corpus-tests.mjs && node tests/office-tests.mjs && node tests/special-tests.mjs && node tests/logic-tests.mjs && node tests/rotated-tests.mjs && node tests/content-tests.mjs && node tests/ocr-tests.mjs && node e2e/after-undo.mjs && node e2e/memtest.mjs",
+    "postbuild": "node scripts/pack-source.mjs",
+    "serve:lan": "node serve.js --host 0.0.0.0",
+    "test:e2e": "node e2e/e2e-new.mjs && node e2e/e2e-extra.mjs",
+    "test:book": "node e2e/e2e.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "mupdf": "^1.28.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "puppeteer-core": "^25.18.1",
+    "vite": "^5.4.21"
+  },
+  "license": "AGPL-3.0-or-later",
+  "private": true
+}

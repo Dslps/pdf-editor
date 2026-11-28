@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF-редактор — о программе и лицензии</title>
+<style>
+  body { font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2328; max-width: 760px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  h2 { font-size: 17px; margin-top: 28px; }
+  .muted { color: #59636e; }
+  a.button { display: inline-block; background: #1f6feb; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { border-bottom: 1px solid #d1d9e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+  code { background: #f6f8fa; padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>PDF-редактор</h1>
+<p class="muted">Редактирование PDF в браузере: текст, страницы, объекты, аннотации, формы, распознавание сканов (OCR).
+Документы не отправляются на сервер — всё обрабатывается на вашем компьютере, в браузере.</p>
+
+<h2>Исходный код</h2>
+<p>Программа использует MuPDF, распространяемый по лицензии GNU AGPL-3.0. По её условиям каждый, кто работает
+с программой по сети, может получить её полный исходный код:</p>
+<p><a class="button" href="source.tar.gz" download>Скачать исходный код (source.tar.gz)</a></p>
+<p class="muted">Распаковка: <code>tar -xzf source.tar.gz</code> (Windows 10/11, Linux, macOS) или 7-Zip.
+Сборка описана в README.md внутри архива. Модели распознавания текста в архив не входят (это данные, а не код);
+полный репозиторий вместе с ними: <a href="https://github.com/Dslps/pdf-editor">github.com/Dslps/pdf-editor</a>.</p>
+
+<h2>Компоненты и лицензии</h2>
+<table>
+  <tr><th>Компонент</th><th>Лицензия</th><th>Источник</th></tr>
+  <tr><td>Этот редактор</td><td>GNU AGPL-3.0</td><td>архив выше (текст лицензии — файл LICENSE в архиве)</td></tr>
+  <tr><td>MuPDF / mupdf.js (Artifex)</td><td>GNU AGPL-3.0</td><td><a href="https://github.com/ArtifexSoftware/mupdf.js">github.com/ArtifexSoftware/mupdf.js</a></td></tr>
+  <tr><td>React</td><td>MIT</td><td><a href="https://github.com/facebook/react">github.com/facebook/react</a></td></tr>
+  <tr><td>Tesseract.js и ядро Tesseract</td><td>Apache-2.0</td><td><a href="ocr/LICENSE-tesseract.js.txt">лицензия</a>, <a href="ocr/LICENSE-tesseract-core.txt">лицензия ядра</a></td></tr>
+  <tr><td>Модели OCR rus, Latin (tessdata_fast)</td><td>Apache-2.0</td><td><a href="tessdata/LICENSE.txt">лицензия</a>, github.com/tesseract-ocr/tessdata_fast</td></tr>
+  <tr><td>Шрифты Liberation (в т.ч. PdfEdOcr — переименованный Liberation Sans)</td><td>SIL OFL 1.1</td><td><a href="fonts/LICENSE-Liberation.txt">лицензия</a></td></tr>
+  <tr><td>Шрифт DejaVu Sans</td><td>свободная (Bitstream Vera)</td><td><a href="fonts/LICENSE-DejaVu.txt">лицензия</a></td></tr>
+</table>
+</body>
+</html>

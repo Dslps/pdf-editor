@@ -1,0 +1,27 @@
+# systemd: /etc/systemd/system/pdf-editor.service
+# Программа в /opt/pdf-editor, служебный пользователь pdfeditor (см. DEPLOY.md, раздел «Linux»).
+[Unit]
+Description=PDF-редактор (статический сервер)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pdfeditor
+Group=pdfeditor
+WorkingDirectory=/opt/pdf-editor
+ExecStart=/usr/bin/node /opt/pdf-editor/serve.js --host 0.0.0.0 --port 8765
+Restart=always
+RestartSec=5
+# сервер только читает файлы приложения — всё остальное запрещаем
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadOnlyPaths=/opt/pdf-editor
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+# копируется из node_modules при npm install (scripts/copy-ocr.mjs)
+public/ocr/*
+!public/ocr/LICENSE-*.txt
+# результаты проверок
+e2e/out*/
+tests/corpus/out/
+*.saved
+*.log
+*.zip
+.DS_Store
